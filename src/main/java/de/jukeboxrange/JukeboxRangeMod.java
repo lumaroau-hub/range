@@ -25,6 +25,7 @@ import net.minecraft.network.protocol.game.ClientboundLevelEventPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.JukeboxSong;
+import net.minecraft.world.item.JukeboxSongPlayer;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -73,7 +74,7 @@ public class JukeboxRangeMod implements ModInitializer {
 			}
 		});
 
-		ServerTickEvents.END_WORLD_TICK.register(this::tickLevel);
+		ServerTickEvents.END_LEVEL_TICK.register(this::tickLevel);
 
 		LOGGER.info("Jukebox-Reichweite: {} Bloecke", range);
 	}
@@ -97,7 +98,7 @@ public class JukeboxRangeMod implements ModInitializer {
 				continue;
 			}
 
-			boolean playing = jukebox.isRecordPlaying();
+			boolean playing = jukebox.getSongPlayer().isPlaying();
 			if (!playing) {
 				state.wasPlaying = false;
 				state.songId = -1;
@@ -157,11 +158,24 @@ public class JukeboxRangeMod implements ModInitializer {
 	}
 
 	private static int songId(ServerLevel level, JukeboxBlockEntity jukebox) {
-		Optional<Holder<JukeboxSong>> song = JukeboxSong.fromStack(level.registryAccess(), jukebox.getTheItem());
-		if (song.isEmpty()) {
+		JukeboxSongPlayer songPlayer = jukebox.getSongPlayer();
+		JukeboxSong song = unwrap(songPlayer.getSong());
+		if (song == null) {
 			return -1;
 		}
-		return level.registryAccess().lookupOrThrow(Registries.JUKEBOX_SONG).getId(song.get().value());
+		return level.registryAccess().lookupOrThrow(Registries.JUKEBOX_SONG).getId(song);
+	}
+
+	/** Nimmt Optional/Holder-Huellen weg, egal wie getSong() in dieser Version genau zurueckgibt. */
+	private static JukeboxSong unwrap(Object value) {
+		Object current = value;
+		if (current instanceof Optional<?> optional) {
+			current = optional.orElse(null);
+		}
+		if (current instanceof Holder<?> holder) {
+			current = holder.value();
+		}
+		return current instanceof JukeboxSong song ? song : null;
 	}
 
 	private static void sendPlay(ServerPlayer player, BlockPos pos, int songId) {
