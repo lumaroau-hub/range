@@ -1,0 +1,28 @@
+JUKEBOX RANGE - serverseitige Fabric-Mod fuer Minecraft 26.3
+============================================================
+
+Die Mod muss NUR auf dem Server liegen, Spieler brauchen nichts zu installieren.
+
+JAR BAUEN (kostenlos ueber GitHub)
+1. Lege bei GitHub ein neues Repository an (Public oder Private).
+2. Entpacke diese Zip auf deinem PC. Lade ALLE Dateien und Ordner (auch den
+   Ordner ".github") ins Repository hoch: "Add file" > "Upload files", den
+   Inhalt des entpackten Ordners hineinziehen, dann "Commit changes".
+3. Oben auf den Reiter "Actions" klicken. Der Lauf "build" startet automatisch
+   (dauert ca. 3-5 Minuten). Gruener Haken = fertig.
+4. Den Lauf anklicken, unten bei "Artifacts" auf "jukebox-range-mod" klicken.
+   Das laedt eine Zip herunter, darin liegt die Datei jukebox-range-1.0.0.jar.
+5. Rotes Kreuz? Dann auf den Lauf klicken, den Fehlertext kopieren und an
+   Claude schicken.
+
+AUF DEM SERVER
+1. jukebox-range-1.0.0.jar in den Ordner "mods" legen (neben fabric-api).
+2. Server neu starten.
+3. Beim ersten Start wird config/jukebox-range.properties angelegt.
+   Dort steht "range=3" (Bloecke). Zahl aendern, Server neu starten.
+
+HINWEISE
+- Vanilla-Reichweite ist 64 Bloecke. Werte darueber bewirken nichts.
+- Spieler, die in die Reichweite kommen, hoeren das Lied von vorne.
+- Direkt nach dem Start eines Liedes koennen Spieler knapp ausserhalb der
+  Reichweite es fuer einen Moment (unter 1/4 Sekunde) hoeren.

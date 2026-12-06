@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "jukeboxrange",
+  "version": "${version}",
+  "name": "Jukebox Range",
+  "description": "Begrenzt die Hoerweite von Jukebox-Musik serverseitig. Muss nur auf dem Server installiert sein.",
+  "license": "CC0-1.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "de.jukeboxrange.JukeboxRangeMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
